@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBPAGE</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="progressBar"></div>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#">About</a>
+  <a href="#">Contact</a>
+
+<label class="switch">
+  <input type="checkbox" id="darkToggle">
+  <span class="slider"></span>
+</label>
+
+</nav>
+
+    <figure>
+        <img src="profile.jpg" alt="My Profile" width="200">
+        <figcaption>My Profile Picture</figcaption>
+    <div class="card">
+    <h2>Ankit Raj</h2>
+    <p>Web Developer</p>
+    <button>Follow</button>
+  </div>
+    </figure>
+    <h1>Welcome to My Webpage</h1>
+    <div id="greeting"></div>
+    <section class="fade-in">...</section>
+    <section class="testimonials">
+  <h2>What People Say</h2>
+  <blockquote>"Ankit's projects are clean, creative, and beginner-friendly!"</blockquote>
+  <blockquote>"His Django work is inspiring and well-documented."</blockquote>
+</section>
+
+
+
+    <h2>My Hobbies</h2>
+<ul>
+  <li>Reading</li>
+  <li>Gaming</li>
+  <li>Traveling</li>
+</ul>
+<ol>
+  <li>Wake up</li>
+  <li>Exercise</li>
+  <li>Study</li>
+</ol>
+
+<section class="quiz">
+  <h2>Quick Quiz</h2>
+  <p>Which language is used for Django?</p>
+  <button onclick="checkAnswer('Python')">Python</button>
+  <button onclick="checkAnswer('JavaScript')">JavaScript</button>
+  <button onclick="checkAnswer('HTML')">HTML</button>
+  <p id="quizResult"></p>
+</section>
+
+
+    <p>This is a simple webpage created as an example.</p>
+    <div class="gallery">
+    <img src="img1.jpg" alt="">
+    <img src="img2.jpg" alt="">
+    <img src="img3.jpg" alt="">
+    <img src="img4.jpg" alt="">
+    </div>
+
+    <p>Enjoy browsing!</p>
+    <p>Have a great day!</p>
+
+    <p>Contact us at</p>
+    <strong>ajankiyadav@gmail.com</strong>
+
+    <div class="box red">Box 1</div>
+    <div class="box green">Box 2</div>
+    <div class="box blue">Box 3</div>
+
+
+    <br><br>
+    <a href="page2.html">Internal Link</a> |
+    <a href="https://google.com" target="_blank" rel="noopener">External Link</a>
+
+    <br><br>
+    <button>Click Me!</button>
+
+    <p>Thank you for visiting!</p>
+    <script>
+  const toggle = document.getElementById("darkToggle");
+  toggle.addEventListener("change", () => {
+    document.body.classList.toggle("dark-mode");
+  });
+</script>
+<script>
+  function updateGreeting() {
+    const now = new Date();
+    const hour = now.getHours();
+    let greeting = "Hello";
+
+    if (hour < 12) greeting = "Good Morning 🌅";
+    else if (hour < 18) greeting = "Good Afternoon ☀️";
+    else greeting = "Good Evening 🌙";
+
+    document.getElementById("greeting").textContent = `${greeting}, Ankit! It's ${now.toLocaleTimeString()}`;
+  }
+
+  setInterval(updateGreeting, 1000);
+  updateGreeting();
+</script>
+
+<script>
+  window.onscroll = function () {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (scrollTop / scrollHeight) * 100;
+    document.getElementById("progressBar").style.width = scrolled + "%";
+  };
+</script>
+
+<script>
+  function checkAnswer(answer) {
+    const result = document.getElementById("quizResult");
+    if (answer === "Python") {
+      result.textContent = "✅ Correct!";
+    } else {
+      result.textContent = "❌ Try again!";
+    }
+  }
+</script>
+
+
+</body>
+</html>
